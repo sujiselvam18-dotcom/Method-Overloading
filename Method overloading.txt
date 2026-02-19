@@ -1,0 +1,193 @@
+Method overloading
+
+1.Basic Method Overloading (Warm-up)
+
+Create a class Calculator with overloaded methods:
+
+int add(int a, int b)
+double add(double a, double b)
+int add(int a, int b, int c)
+
+solution:
+class calculator{
+    int add(int a, int b){
+        return a+b;
+    }
+    double add(double a, double b){
+        return a+b;
+    }
+    int add(int a, int b, int c){
+        return a+b+c;
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        calculator obj = new calculator();
+        System.out.println(obj.add(10,20));
+        System.out.println(obj.add(2.5,3.7));
+        System.out.println( obj.add(10,20,40));
+    }
+}
+
+2.Overloading with Different Data Types
+
+Create class Display:
+
+void show(int a)
+void show(String s)
+void show(int a, String s)
+
+
+Call them using different arguments.
+
+🎯 Question:
+
+How does compiler decide which method to call?
+
+solution:
+
+class Display {
+
+    void show(int a) {
+        System.out.println("Integer: " + a);
+    }
+
+    void show(String s) {
+        System.out.println("String: " + s);
+    }
+
+    void show(int a, String s) {
+        System.out.println("Integer and String: " + a + " " + s);
+    }
+
+    public static void main(String[] args) {
+
+        Display d = new Display();
+
+        d.show(10);
+        d.show("Hello");
+        d.show(20, "Java");
+    }
+}
+
+How does compiler decide which method to call?
+
+ Correct Explanation:
+
+Java decides at compile time based on:
+
+1️⃣ Method name
+2️⃣ Number of parameters
+3️⃣ Data type of parameters
+4️⃣ Order of parameters
+
+This is called Compile-Time Polymorphism.
+
+3.Type Promotion (Important Interview Question)
+
+Create:
+
+void print(int a)
+void print(double a)
+
+
+Now call:
+
+print(5);
+print(5.5);
+
+solution:
+class Test {
+
+    void print(int a) {
+        System.out.println("Integer method");
+    }
+
+    void print(double a) {
+        System.out.println("Double method");
+    }
+
+    public static void main(String[] args) {
+
+        Test t = new Test();
+
+        t.print(5);
+        t.print(5.5);
+    }
+}
+
+Case 1:
+t.print(5);
+
+
+5 is an int literal
+
+Exact match found → print(int)
+
+So it calls:
+
+Integer method
+
+Case 2:
+t.print(5.5);
+
+
+5.5 is a double literal
+
+Exact match found → print(double)
+
+So it calls:
+
+Double method.
+
+Important Rule
+
+Java chooses overloaded method in this order:
+
+1️⃣ Exact match
+2️⃣ Widening (int → double)
+3️⃣ Autoboxing (int → Integer)
+4️⃣ Varargs
+
+Only one method is selected.
+
+4.Ambiguity Problem (Tricky)
+
+Create:
+
+void show(int a, double b)
+void show(double a, int b)
+
+
+Now call:
+
+show(10, 20);
+
+Question:
+
+Will this compile?
+If not, why?
+
+solution:
+YES — It WILL compile.
+✔ It will call print(double).
+
+🧠 Why?
+
+Because of Type Widening.
+
+5 is an int.
+
+Java can automatically convert:
+
+int → double
+
+
+This is called widening conversion.
+
+So compiler converts 5 to 5.0 and calls:
+
+print(double).
+
+Yes, it compiles because Java allows widening conversion from int to double. So print(double) is called.
+
